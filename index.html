@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title></title>
+
+  <style>
+    body {
+      margin: 0;
+      background: #111;
+      font-family: Arial, sans-serif;
+      color: white;
+    }
+
+    .vybor-yazyka {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #111;
+      padding: 20px;
+    }
+
+    .okno-vybora {
+      background: #1b1b1b;
+      border: 1px solid #333;
+      border-radius: 16px;
+      padding: 30px;
+      text-align: center;
+      width: 100%;
+      max-width: 420px;
+    }
+
+    .okno-vybora h1 {
+      margin: 0 0 20px;
+      font-size: 28px;
+    }
+
+    .knopki {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    button {
+      border: 1px solid #444;
+      background: #222;
+      color: white;
+      padding: 14px;
+      border-radius: 12px;
+      font-size: 17px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #333;
+    }
+
+    .stranica {
+      max-width: 1500px;
+      margin: 0 auto;
+      padding: 30px;
+      display: none;
+    }
+
+    .setka {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    .kartochka {
+      background: #1b1b1b;
+      border: 1px solid #333;
+      border-radius: 14px;
+      overflow: hidden;
+    }
+
+    .kartochka img {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: contain;
+      display: block;
+      background: #222;
+    }
+
+    .info {
+      padding: 14px;
+      border-top: 1px solid #333;
+    }
+
+    .info h2 {
+      margin: 0 0 8px;
+      font-size: 18px;
+    }
+
+    .info p {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.4;
+      color: #cccccc;
+    }
+
+    @media (max-width: 1100px) {
+      .setka {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    @media (max-width: 800px) {
+      .setka {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 500px) {
+      .stranica {
+        padding: 12px;
+      }
+
+      .setka {
+        grid-template-columns: 1fr;
+      }
+
+      .knopki {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="vybor-yazyka" id="vyborYazyka">
+    <div class="okno-vybora">
+      <h1>Choose language / Выберите язык</h1>
+      <div class="knopki">
+        <button onclick="vybratYazyk('en')">English</button>
+        <button onclick="vybratYazyk('ru')">Русский</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="stranica" id="stranica">
+    <div class="setka">
+
+      <div class="kartochka">
+        <img src="img/1.png" alt="">
+        <div class="info">
+          <h2>MediumSafe_SEW_2</h2>
+          <p data-en="The safe is in the sewer." data-ru="Сейф находится в канализации."></p>
+        </div>
+      </div>
+
+      <div class="kartochka">
+        <img src="img/2.png" alt="">
+        <div class="info">
+          <h2>MediumSafe_SEW_8</h2>
+          <p data-en="The safe is in the sewer." data-ru="Сейф находится в канализации."></p>
+        </div>
+      </div>
+
+      <div class="kartochka">
+        <img src="img/3.png" alt="">
+        <div class="info">
+          <h2>MediumSafe_T_45</h2>
+          <p data-en="The safe is located at the very top of the tower." data-ru="Сейф находится на самом верху башни."></p>
+        </div>
+      </div>
+
+      <div class="kartochka">
+        <img src="img/4.png" alt="">
+        <div class="info">
+          <h2>MediumSafe_T_46</h2>
+          <p data-en="The safe is located at the very top of the tower." data-ru="Сейф находится на самом верху башни."></p>
+        </div>
+      </div>
+
+      <div class="kartochka">
+        <img src="img/5.png" alt="">
+        <div class="info">
+          <h2>SmallSafe_TO_42</h2>
+          <p data-en="The safe is located on the 5th floor of the tower." data-ru="Сейф находится на 5-м этаже башни."></p>
+        </div>
+      </div>
+
+      <div class="kartochka">
+        <img src="img/6.png" alt="">
+        <div class="info">
+          <h2>SmallSafe_TO_43</h2>
+          <p data-en="The safe is located on the 7th floor of the tower." data-ru="Сейф находится на 7-м этаже башни."></p>
+        </div>
+      </div>
+
+      <div class="kartochka">
+        <img src="img/7.png" alt="">
+        <div class="info">
+          <h2>SmallSafe_TO_44</h2>
+          <p data-en="The safe is located on the 3rd floor of the tower." data-ru="Сейф находится на 3-м этаже башни."></p>
+        </div>
+      </div>
+
+      <div class="kartochka">
+        <img src="img/8.png" alt="">
+        <div class="info">
+          <h2>SmallSafe_BD_12</h2>
+          <p data-en="A random house. You will be visible from the floor below when standing by the safe." data-ru="Рандомный дом. Когда ты стоишь у сейфа, тебя будет видно с этажа ниже."></p>
+        </div>
+      </div>
+
+      <div class="kartochka">
+        <img src="img/9.png" alt="">
+        <div class="info">
+          <h2>SmallSafe_BD_18</h2>
+          <p data-en="A random house. You will be visible from the floor below when standing by the safe." data-ru="Рандомный дом. Когда ты стоишь у сейфа, тебя будет видно с этажа ниже."></p>
+        </div>
+      </div>
+
+      <div class="kartochka">
+        <img src="img/10.png" alt="">
+        <div class="info">
+          <h2>SmallSafe_FA_36</h2>
+          <p data-en="The safe is located at the Factory. You will be visible from the floor below." data-ru="Сейф находится на заводе. Тебя будет видно с этажа ниже."></p>
+        </div>
+      </div>
+
+      <div class="kartochka">
+        <img src="img/11.png" alt="">
+        <div class="info">
+          <h2>SmallSafe_WH_28</h2>
+          <p data-en="The safe is located at the Warehouse. You will be visible from the floor below." data-ru="Сейф находится на складе. Тебя будет видно с этажа ниже."></p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    function vybratYazyk(yazyk) {
+      document.documentElement.lang = yazyk;
+
+      document.querySelectorAll("[data-en]").forEach(function(element) {
+        element.textContent = element.dataset[yazyk];
+      });
+
+      document.getElementById("vyborYazyka").style.display = "none";
+      document.getElementById("stranica").style.display = "block";
+    }
+  </script>
+
+</body>
+</html>
